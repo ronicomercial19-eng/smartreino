@@ -61,9 +61,7 @@ const allNavigationItems: NavItem[] = [
     items: [
       { title: "Smart Treino Builder", url: "/smart-treino-builder" },
       { title: "Catálogo 9x9x9", url: "/protocol-catalog" },
-      { title: "Gerar Treino", url: "/workout-models" },
       { title: "Plano Periodizado", url: "/periodization-upload" },
-      { title: "Meus Treinos", url: "/meus-treinos" },
       { title: "Base de Modelos", url: "/workout-models-database" },
     ],
   },
