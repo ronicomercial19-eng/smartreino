@@ -29985,6 +29985,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      fn_fitpro_acquire_reconcile_lock: {
+        Args: { p_owner: string }
+        Returns: boolean
+      }
       fn_fitpro_apply_payment_check: {
         Args: { p_order_id: string; p_verification: Json }
         Returns: Json
@@ -30050,6 +30054,10 @@ export type Database = {
       fn_fitpro_record_reconcile: {
         Args: { p_checked: number; p_errors: number }
         Returns: undefined
+      }
+      fn_fitpro_release_reconcile_lock: {
+        Args: { p_owner: string }
+        Returns: boolean
       }
       fn_fitpro_stage_payment_candidate: {
         Args: {
