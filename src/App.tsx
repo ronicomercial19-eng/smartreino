@@ -10,6 +10,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
+import WeeklyTraining from "./pages/WeeklyTraining";
 import ExerciseLibrary from "./pages/ExerciseLibrary";
 import WorkoutHistory from "./pages/WorkoutHistory";
 import AIChat from "./pages/AIChat";
@@ -89,6 +90,11 @@ function AppRoutes() {
       <Route path="/" element={<Navigate to={defaultRoute} replace />} />
 
       {/* Professor & Admin routes */}
+      <Route path="/acompanhamento-semanal" element={
+        <ProtectedRoute allowedRoles={['admin', 'super_admin', 'professor', 'trainer']} userRole={role} defaultRoute={defaultRoute}>
+          <WeeklyTraining />
+        </ProtectedRoute>
+      } />
       <Route path="/dashboard" element={
         <ProtectedRoute allowedRoles={professorOrAdmin} userRole={role} defaultRoute={defaultRoute}>
           <Dashboard />

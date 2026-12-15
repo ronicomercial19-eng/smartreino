@@ -59,6 +59,7 @@ const allNavigationItems: NavItem[] = [
     title: "Treinos",
     icon: Dumbbell,
     items: [
+      { title: "Acompanhamento semanal", url: "/acompanhamento-semanal" },
       { title: "Smart Treino Builder", url: "/smart-treino-builder" },
       { title: "Catálogo 9x9x9", url: "/protocol-catalog" },
       { title: "Plano Periodizado", url: "/periodization-upload" },
