@@ -17,6 +17,16 @@ describe('acompanhamento semanal por aluno', () => {
     expect(result.days.slice(0,3)).toEqual(['overdue','planned','planned']);
     expect(result.overdue).toBe(1);
   });
+  it('sinaliza atraso e ausência de conclusões separadamente', () => {
+    const result = summarize([{ athlete_id: 'athlete', workout_date: dates[0] }]);
+    expect(result.overdue).toBe(1);
+    expect(result.hasNoCompletions).toBe(true);
+    expect(summarize([], [], [{ aluno_id: 'athlete', data_treino: dates[0] }]).hasNoCompletions).toBe(false);
+  });
+  it('não cria alerta de ausência de conclusões em semana futura', () => {
+    const future = weekDates(new Date(2026, 11, 28));
+    expect(summarizeStudent(student, future, '2026-12-15', [], [], []).hasNoCompletions).toBe(false);
+  });
   it('não confunde dados de outro aluno ou de outra semana', () => {
     expect(summarize([], [{ athlete_id: 'outro', workout_date: dates[0], status: 'completed' }],
       [{ aluno_id: 'athlete', data_treino: '2026-12-07' }]).completed).toBe(0);

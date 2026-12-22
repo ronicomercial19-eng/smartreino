@@ -22,7 +22,9 @@ export function summarizeStudent(student: WeeklyStudent, dates: string[], today:
   });
   const days: DayState[] = dates.map(date => completed.has(date) ? 'completed'
     : scheduled.has(date) ? (date < today ? 'overdue' : 'planned') : 'unplanned');
-  return { student, days, completed: days.filter(d => d === 'completed').length,
+  const completedCount = days.filter(d => d === 'completed').length;
+  return { student, days, completed: completedCount,
     overdue: days.filter(d => d === 'overdue').length,
+    hasNoCompletions: completedCount === 0 && dates.some(date => date <= today),
     scheduled: dates.filter(d => scheduled.has(d)).length };
 }

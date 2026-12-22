@@ -47,6 +47,22 @@ describe('painel semanal', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Precisam de acompanhamento$/ }));
     expect(screen.getByText('Nenhum aluno encontrado para os filtros selecionados.')).toBeInTheDocument();
   });
+  it('mostra atraso e ausência de conclusões como alertas independentes', async () => {
+    vi.mocked(supabase.from).mockImplementation((table: any) => {
+      const data = table === 'vw_alunos_canonical' ? [{ id, athlete_id: id, nome: 'Aluno de teste' }]
+        : table === 'daily_workouts' ? [{ athlete_id: id, workout_date: '2026-12-14' }] : [];
+      const chain: any = {};
+      ['select', 'eq', 'in', 'gte', 'lte', 'order'].forEach(k => chain[k] = vi.fn(() => chain));
+      chain.range = vi.fn().mockResolvedValue({ data, error: null });
+      return chain;
+    });
+    open();
+    await screen.findByText('Aluno de teste');
+    expect(screen.getByText('1 treino atrasado')).toBeInTheDocument();
+    expect(screen.getByText('Sem conclusões na semana')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Precisam de acompanhamento$/ }));
+    expect(screen.getByText('Aluno de teste')).toBeInTheDocument();
+  });
   it('muda a semana e consulta o novo intervalo', async () => {
     open();
     await screen.findByText('Aluno de teste');

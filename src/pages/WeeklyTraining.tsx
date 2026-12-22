@@ -69,8 +69,9 @@ export default function WeeklyTraining() {
   const summaries = query.data?.students.map(s => summarizeStudent(s, dates, today,
     query.data.workouts, query.data.executions, query.data.logs)) ?? [];
   const visible = summaries.filter(s => (s.student.nome ?? '').toLocaleLowerCase('pt-BR')
-    .includes(search.toLocaleLowerCase('pt-BR')) && (!onlyFollowUp || s.overdue > 0))
-    .sort((a, b) => b.overdue - a.overdue || (a.student.nome ?? '').localeCompare(b.student.nome ?? '', 'pt-BR'));
+    .includes(search.toLocaleLowerCase('pt-BR')) && (!onlyFollowUp || s.overdue > 0 || s.hasNoCompletions))
+    .sort((a, b) => b.overdue - a.overdue || Number(b.hasNoCompletions) - Number(a.hasNoCompletions)
+      || (a.student.nome ?? '').localeCompare(b.student.nome ?? '', 'pt-BR'));
   const changeWeek = (delta: number) => updateParam('semana', format(addDays(parseISO(dates[0]), delta), 'yyyy-MM-dd'));
   const labels = { completed: 'Concluído', overdue: 'Sem conclusão registrada', planned: 'Previsto', unplanned: 'Sem treino previsto' };
   return <PageLayout title="Acompanhamento semanal" subtitle="Treinos concluídos por aluno e quem precisa da sua atenção.">
@@ -99,18 +100,22 @@ export default function WeeklyTraining() {
                 <Input className="max-w-sm" aria-label="Buscar aluno" placeholder="Buscar aluno pelo nome" value={search} onChange={e => updateParam('busca', e.target.value)} />
                 <Button variant={onlyFollowUp ? 'default' : 'outline'} aria-pressed={onlyFollowUp} onClick={() => updateParam('filtro', onlyFollowUp ? '' : 'acompanhamento')}>Precisam de acompanhamento</Button>
               </div>
-              <p className="text-sm text-muted-foreground">Acompanhamento: treino previsto em dia anterior sem conclusão registrada. Hoje e dias futuros não contam como atraso.</p>
+              <p className="text-sm text-muted-foreground">Atraso: treino previsto em dia anterior sem conclusão. Sem conclusões: nenhum treino concluído na semana atual ou passada. Os dois alertas são independentes.</p>
               {!summaries.length ? <p className="py-10 text-center text-muted-foreground">Nenhum aluno ativo vinculado ao seu perfil.</p>
                 : !visible.length ? <p className="py-10 text-center text-muted-foreground">Nenhum aluno encontrado para os filtros selecionados.</p>
                 : <Table>
                   <TableHeader><TableRow><TableHead>Aluno</TableHead>{dates.map(date => <TableHead key={date} className="text-center min-w-16">{format(parseISO(date), 'EEE', { locale: ptBR })}<span className="block text-xs font-mono">{format(parseISO(date), 'dd/MM')}</span></TableHead>)}<TableHead>Concluídos</TableHead><TableHead>Acompanhamento</TableHead><TableHead><span className="sr-only">Ações</span></TableHead></TableRow></TableHeader>
-                  <TableBody>{visible.map(({ student, days, completed, overdue, scheduled }) => <TableRow key={student.athlete_id ?? student.id}>
+                  <TableBody>{visible.map(({ student, days, completed, overdue, hasNoCompletions, scheduled }) => <TableRow key={student.athlete_id ?? student.id}>
                     <TableCell className="font-medium min-w-40">{student.nome}</TableCell>
                     {days.map((state, index) => <TableCell key={dates[index]} className="text-center"><Tooltip><TooltipTrigger asChild><span tabIndex={0} aria-label={`${student.nome}, ${dates[index]}: ${labels[state]}`} className={`inline-flex h-8 w-8 rounded-full items-center justify-center ${state === 'completed' ? 'bg-primary/15 text-primary' : state === 'overdue' ? 'bg-destructive/10 text-destructive' : 'text-muted-foreground'}`}>
                       {state === 'completed' ? <Check className="h-4 w-4" /> : state === 'overdue' ? <Clock className="h-4 w-4" /> : state === 'planned' ? <Circle className="h-3 w-3" /> : <span>—</span>}
                     </span></TooltipTrigger><TooltipContent>{labels[state]}</TooltipContent></Tooltip></TableCell>)}
                     <TableCell><span className="font-mono text-lg">{completed}</span><span className="block text-xs text-muted-foreground">{scheduled} dias previstos</span></TableCell>
-                    <TableCell>{overdue > 0 ? <Badge variant="outline" className="border-destructive/40 text-destructive">{overdue} {overdue === 1 ? 'dia sem registro' : 'dias sem registro'}</Badge> : <span className="text-sm text-muted-foreground">{scheduled ? 'Sem atraso' : 'Sem programação'}</span>}</TableCell>
+                    <TableCell><div className="flex flex-col items-start gap-1.5">
+                      {overdue > 0 && <Badge variant="outline" className="border-destructive/40 text-destructive">{overdue} {overdue === 1 ? 'treino atrasado' : 'treinos atrasados'}</Badge>}
+                      {hasNoCompletions && <Badge variant="outline" className="border-muted-foreground/30 text-muted-foreground">Sem conclusões na semana</Badge>}
+                      {overdue === 0 && !hasNoCompletions && <span className="text-sm text-muted-foreground">{scheduled ? 'Sem atraso' : 'Sem programação'}</span>}
+                    </div></TableCell>
                     <TableCell><Button asChild variant="ghost" size="sm"><Link to={`/student-analytics/${student.athlete_id ?? student.id}`}>Ver aluno</Link></Button></TableCell>
                   </TableRow>)}</TableBody>
                 </Table>}
