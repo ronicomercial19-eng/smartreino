@@ -29580,6 +29580,14 @@ export type Database = {
         }
         Returns: Json
       }
+      fn_aplicar_modulacao_sync_bloco9: {
+        Args: {
+          p_bloco9: Json
+          p_grupos_enfase: string[]
+          p_sync_score: number
+        }
+        Returns: Json
+      }
       fn_aplicar_nine_lima: {
         Args: { p_athlete_id: string; p_data?: string }
         Returns: Json
@@ -29817,6 +29825,7 @@ export type Database = {
         Args: { p_limit?: number; p_offset?: number }
         Returns: Json
       }
+      fn_complete_google_referral: { Args: { p_token: string }; Returns: Json }
       fn_complete_mission: {
         Args: { p_athlete_id: string; p_mission_type?: string }
         Returns: {
@@ -30075,6 +30084,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      fn_garantir_treino_do_dia: {
+        Args: { p_athlete_id: string; p_data?: string }
+        Returns: Json
+      }
       fn_generate_periodized_week: {
         Args: {
           p_athlete_id: string
@@ -30303,6 +30316,7 @@ export type Database = {
         Args: { p_aluno_id: string }
         Returns: Json
       }
+      fn_prepare_google_referral: { Args: { p_code: string }; Returns: Json }
       fn_prepare_infinitepay_order: {
         Args: { p_period: string; p_request_id: string; p_user_id: string }
         Returns: Json
