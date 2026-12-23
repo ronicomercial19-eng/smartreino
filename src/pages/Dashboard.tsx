@@ -10,7 +10,7 @@ import { Calendar, TrendingUp, Users, Clock } from "lucide-react";
 export default function Dashboard() {
   return (
     <PageLayout
-      title="📊 Dashboard"
+      title="Dashboard"
       subtitle="Acompanhe seu progresso e performance dos treinos"
     >
       <div className="space-y-6 animate-fade-in">
@@ -25,7 +25,7 @@ export default function Dashboard() {
               <TrendingUp className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-heading text-primary">124</div>
+              <div className="text-3xl font-medium font-mono tracking-tight text-foreground">124</div>
               <p className="text-xs text-muted-foreground">
                 +20.1% em relação ao mês passado
               </p>
@@ -40,7 +40,7 @@ export default function Dashboard() {
               <Users className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-heading text-primary">7.8</div>
+              <div className="text-3xl font-medium font-mono tracking-tight text-foreground">7.8</div>
               <p className="text-xs text-muted-foreground">
                 +0.3 pontos esta semana
               </p>
@@ -55,7 +55,7 @@ export default function Dashboard() {
               <Calendar className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-heading text-primary">2,450kg</div>
+              <div className="text-3xl font-medium font-mono tracking-tight text-foreground">2,450kg</div>
               <p className="text-xs text-muted-foreground">
                 +15.2% em relação à semana passada
               </p>
@@ -70,7 +70,7 @@ export default function Dashboard() {
               <Clock className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold font-heading text-primary">85%</div>
+              <div className="text-3xl font-medium font-mono tracking-tight text-foreground">85%</div>
               <p className="text-xs text-muted-foreground">
                 Meta: 80% dos treinos programados
               </p>
@@ -96,15 +96,15 @@ export default function Dashboard() {
               
               <div className="grid grid-cols-3 gap-4 pt-4">
                 <div className="text-center">
-                  <p className="text-2xl font-bold font-heading text-primary">4</p>
+                  <p className="text-3xl font-medium font-mono tracking-tight text-foreground">4</p>
                   <p className="text-xs text-muted-foreground">Treinos Completos</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold font-heading text-primary">180</p>
+                  <p className="text-3xl font-medium font-mono tracking-tight text-foreground">180</p>
                   <p className="text-xs text-muted-foreground">Minutos Ativos</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold font-heading text-primary">7.5</p>
+                  <p className="text-3xl font-medium font-mono tracking-tight text-foreground">7.5</p>
                   <p className="text-xs text-muted-foreground">PSE Médio</p>
                 </div>
               </div>

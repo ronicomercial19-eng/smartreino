@@ -24,30 +24,30 @@ export function PageLayout({
 }: PageLayoutProps) {
   return (
     <AppLayout>
-      <div className={cn('space-y-6', className)}>
+      <div className={cn('space-y-8 animate-fade-in', className)}>
         {(title || subtitle || actions) && (
-          <div className="flex items-center justify-between">
-            <div className="space-y-1">
+          <div className="studio-page-heading">
+            <div className="min-w-0 space-y-2">
               {title && (
-                <h1 className="text-3xl font-bold tracking-tight text-foreground font-heading">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground font-display md:text-3xl">
                   {title}
                 </h1>
               )}
               {subtitle && (
-                <p className="text-muted-foreground">
+                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {subtitle}
                 </p>
               )}
             </div>
             {actions && (
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {actions}
               </div>
             )}
           </div>
         )}
         
-        <div className="space-y-4">
+        <div className="space-y-6">
           {children}
         </div>
       </div>

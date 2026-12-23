@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { AuthShell } from "@/components/shared/AuthShell";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -78,23 +79,21 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black to-zinc-900 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-border/50 glass">
-        <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-xl shadow-orange-500/20">
-            <span className="text-white text-3xl font-bold font-heading">9</span>
-          </div>
+    <AuthShell>
+      <Card className="w-full border-border/70 bg-card animate-fade-in">
+        <CardHeader className="space-y-4 p-7 pb-6 sm:p-9 sm:pb-6">
+          <p className="studio-eyebrow text-primary">Seu espaço de evolução</p>
           <div>
-            <CardTitle className="text-3xl font-bold font-heading gradient-text">
-              9FIT
+            <CardTitle className="text-3xl font-semibold font-display text-foreground">
+              Bem-vindo de volta.
             </CardTitle>
-            <CardDescription className="text-muted-foreground mt-2">
-              Sistema de Gestão de Treinos Personalizado
+            <CardDescription className="text-muted-foreground mt-3 leading-relaxed">
+              Entre na sua conta para continuar.
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <form onSubmit={handleLogin} className="space-y-4">
+        <CardContent className="space-y-6 px-7 pb-7 sm:px-9 sm:pb-9">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -121,14 +120,14 @@ const Login = () => {
           </div>
             <Button 
               type="submit" 
-              className="w-full bg-primary hover:bg-primary/90"
+              className="h-11 w-full bg-primary hover:bg-primary/90"
               disabled={loading}
             >
               {loading ? "Entrando..." : "Entrar"}
             </Button>
           </form>
           
-          <div className="text-center space-y-2">
+          <div className="space-y-4 border-t border-border/60 pt-5 text-center">
             <button
               type="button"
               onClick={handleForgotPassword}
@@ -146,7 +145,7 @@ const Login = () => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </AuthShell>
   );
 };
 

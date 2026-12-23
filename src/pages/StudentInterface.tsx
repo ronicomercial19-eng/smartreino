@@ -158,12 +158,12 @@ export default function StudentInterface() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen studio-canvas">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
         <div className="container flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center">
+            <div className="brand-mark w-9 h-9">
               <span className="text-primary-foreground text-lg font-bold">9</span>
             </div>
             <div>
@@ -190,7 +190,7 @@ export default function StudentInterface() {
         </div>
       </header>
 
-      <main className="container px-4 py-6 max-w-4xl mx-auto space-y-6">
+      <main className="container px-4 py-6 sm:py-10 max-w-4xl mx-auto space-y-8">
         {/* Saudação */}
         {loading ? (
           <div className="space-y-2">
@@ -198,7 +198,7 @@ export default function StudentInterface() {
             <Skeleton className="h-5 w-48" />
           </div>
         ) : aluno ? (
-          <div className="animate-fade-in">
+          <div className="animate-fade-in border-b border-border/60 pb-6">
             <h2 className="text-2xl font-bold font-heading">
               {getGreeting()}, <span className="text-primary">{aluno.nome.split(' ')[0]}</span>! 👋
             </h2>
@@ -311,25 +311,25 @@ export default function StudentInterface() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {aluno.peso_atual && (
                   <div className="text-center p-3 bg-muted/50 rounded-lg">
-                    <p className="text-lg font-bold text-primary">{aluno.peso_atual} kg</p>
+                    <p className="text-lg font-mono font-medium text-primary">{aluno.peso_atual} kg</p>
                     <p className="text-xs text-muted-foreground">Peso</p>
                   </div>
                 )}
                 {aluno.altura_cm && (
                   <div className="text-center p-3 bg-muted/50 rounded-lg">
-                    <p className="text-lg font-bold text-primary">{aluno.altura_cm} cm</p>
+                    <p className="text-lg font-mono font-medium text-primary">{aluno.altura_cm} cm</p>
                     <p className="text-xs text-muted-foreground">Altura</p>
                   </div>
                 )}
                 {aluno.frequencia_semanal && (
                   <div className="text-center p-3 bg-muted/50 rounded-lg">
-                    <p className="text-lg font-bold text-primary">{aluno.frequencia_semanal}x</p>
+                    <p className="text-lg font-mono font-medium text-primary">{aluno.frequencia_semanal}x</p>
                     <p className="text-xs text-muted-foreground">Freq. Semanal</p>
                   </div>
                 )}
                 {aluno.peso_atual && aluno.altura_cm && (
                   <div className="text-center p-3 bg-muted/50 rounded-lg">
-                    <p className="text-lg font-bold text-primary">
+                    <p className="text-lg font-mono font-medium text-primary">
                       {(aluno.peso_atual / ((aluno.altura_cm / 100) ** 2)).toFixed(1)}
                     </p>
                     <p className="text-xs text-muted-foreground">IMC</p>

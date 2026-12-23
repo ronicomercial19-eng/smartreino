@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { AuthShell } from "@/components/shared/AuthShell";
 
 const ResetPassword = () => {
   const [password, setPassword] = useState("");
@@ -56,7 +57,7 @@ const ResetPassword = () => {
 
   if (!isRecovery) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-black to-zinc-900 flex items-center justify-center p-4">
+      <AuthShell>
         <Card className="w-full max-w-md border-border/50 glass">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-heading gradient-text">Link inválido</CardTitle>
@@ -66,23 +67,21 @@ const ResetPassword = () => {
             <Button className="w-full" onClick={() => navigate("/login")}>Voltar ao Login</Button>
           </CardContent>
         </Card>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black to-zinc-900 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-border/50 glass">
-        <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-xl shadow-orange-500/20">
-            <span className="text-white text-3xl font-bold font-heading">9</span>
-          </div>
+    <AuthShell>
+      <Card className="w-full border-border/70 bg-card animate-fade-in">
+        <CardHeader className="space-y-4 p-7 pb-6 sm:p-9 sm:pb-6">
+          <p className="studio-eyebrow text-primary">Recuperação de acesso</p>
           <div>
             <CardTitle className="text-2xl font-bold font-heading gradient-text">Nova Senha</CardTitle>
             <CardDescription className="text-muted-foreground mt-2">Digite sua nova senha abaixo</CardDescription>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-7 pb-7 sm:px-9 sm:pb-9">
           <form onSubmit={handleReset} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="password">Nova Senha</Label>
@@ -98,7 +97,7 @@ const ResetPassword = () => {
           </form>
         </CardContent>
       </Card>
-    </div>
+    </AuthShell>
   );
 };
 

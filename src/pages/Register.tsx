@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
+import { AuthShell } from "@/components/shared/AuthShell";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -146,14 +147,12 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black to-zinc-900 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-border/50 glass">
-        <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-xl shadow-orange-500/20">
-            <span className="text-white text-2xl font-bold font-heading">9</span>
-          </div>
+    <AuthShell>
+      <Card className="w-full border-border/70 bg-card animate-fade-in">
+        <CardHeader className="space-y-4 p-7 pb-6 sm:p-9 sm:pb-6">
+          <p className="studio-eyebrow text-primary">Seu próximo movimento</p>
           <div>
-            <CardTitle className="text-2xl font-bold font-heading gradient-text">
+            <CardTitle className="text-3xl font-semibold font-display text-foreground">
               Criar Conta
             </CardTitle>
             <CardDescription className="text-muted-foreground mt-1">
@@ -161,7 +160,7 @@ const Register = () => {
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-7 pb-7 sm:px-9 sm:pb-9">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Account Type Selector */}
             <div className="space-y-2">
@@ -277,7 +276,7 @@ const Register = () => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </AuthShell>
   );
 };
 

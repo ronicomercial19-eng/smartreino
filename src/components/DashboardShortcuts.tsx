@@ -22,7 +22,7 @@ const shortcuts = [
     description: "Visualizar e gerenciar modelos de treino",
     icon: Dumbbell,
     route: "/workout-models",
-    color: "bg-blue-500/10 text-blue-600 border-blue-200",
+    color: "bg-integration/10 text-integration border-integration/20",
     stats: "24 Modelos",
   },
   {
@@ -30,7 +30,7 @@ const shortcuts = [
     description: "Acessar base completa de modelos",
     icon: Database,
     route: "/workout-models-database",
-    color: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
+    color: "bg-neural/10 text-neural border-neural/20",
     stats: "156 Registros",
   },
   {
@@ -38,7 +38,7 @@ const shortcuts = [
     description: "Carregar novos planos de periodização",
     icon: Upload,
     route: "/periodization-upload",
-    color: "bg-orange-500/10 text-orange-600 border-orange-200",
+    color: "bg-primary/10 text-primary border-primary/20",
     stats: "12 Uploads",
   },
   {
@@ -46,7 +46,7 @@ const shortcuts = [
     description: "Biblioteca completa de exercícios",
     icon: BookOpen,
     route: "/exercise-library",
-    color: "bg-purple-500/10 text-purple-600 border-purple-200",
+    color: "bg-muted text-muted-foreground border-border",
     stats: "489 Exercícios",
   },
   {
@@ -54,7 +54,7 @@ const shortcuts = [
     description: "Assistente inteligente para treinos",
     icon: MessageSquare,
     route: "/ai-chat",
-    color: "bg-pink-500/10 text-pink-600 border-pink-200",
+    color: "bg-muted text-muted-foreground border-border",
     stats: "IA Ativa",
   },
   {
@@ -62,7 +62,7 @@ const shortcuts = [
     description: "Administrar perfis de alunos",
     icon: Users,
     route: "/gerenciamento-alunos",
-    color: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
+    color: "bg-muted text-muted-foreground border-border",
     stats: "43 Alunos",
   },
 ];
@@ -74,7 +74,7 @@ const statsCards = [
     change: "+12%",
     trend: "up",
     icon: Target,
-    color: "text-emerald-600",
+    color: "text-neural",
   },
   {
     title: "Alunos Online",
@@ -82,7 +82,7 @@ const statsCards = [
     change: "+5%",
     trend: "up",
     icon: Users,
-    color: "text-blue-600",
+    color: "text-integration",
   },
   {
     title: "Média Semanal",
@@ -90,7 +90,7 @@ const statsCards = [
     change: "+0.3",
     trend: "up",
     icon: TrendingUp,
-    color: "text-orange-600",
+    color: "text-primary",
   },
   {
     title: "Tempo Médio",
@@ -98,7 +98,7 @@ const statsCards = [
     change: "-3min",
     trend: "down",
     icon: Clock,
-    color: "text-purple-600",
+    color: "text-muted-foreground",
   },
 ];
 
@@ -108,7 +108,7 @@ export function DashboardShortcuts() {
   return (
     <div className="space-y-6">
       {/* Stats Overview */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 grid-cols-2">
         {statsCards.map((stat) => {
           const IconComponent = stat.icon;
           return (
@@ -120,10 +120,10 @@ export function DashboardShortcuts() {
                 <IconComponent className={`h-4 w-4 ${stat.color}`} />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold font-heading">{stat.value}</div>
+                <div className="text-2xl font-medium font-mono">{stat.value}</div>
                 <div className="flex items-center text-xs text-muted-foreground mt-1">
                   <BarChart3 className="mr-1 h-3 w-3" />
-                  <span className={stat.trend === 'up' ? 'text-emerald-600' : 'text-red-600'}>
+                  <span className={stat.trend === 'up' ? 'text-neural' : 'text-destructive'}>
                     {stat.change}
                   </span>
                   <span className="ml-1">vs. semana anterior</span>
@@ -136,8 +136,8 @@ export function DashboardShortcuts() {
 
       {/* Quick Actions */}
       <div>
-        <h2 className="text-2xl font-bold font-heading mb-4">Ações Rápidas</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <h2 className="text-2xl font-medium font-mono mb-4">Ações Rápidas</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
           {shortcuts.map((shortcut) => {
             const IconComponent = shortcut.icon;
             return (
@@ -155,7 +155,7 @@ export function DashboardShortcuts() {
                       {shortcut.stats}
                     </Badge>
                   </div>
-                  <CardTitle className="font-heading">{shortcut.title}</CardTitle>
+                  <CardTitle className="font-display text-base">{shortcut.title}</CardTitle>
                   <CardDescription>{shortcut.description}</CardDescription>
                 </CardHeader>
                 <CardContent>

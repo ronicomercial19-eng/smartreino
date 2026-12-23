@@ -205,22 +205,22 @@ export default function SmartTreinoBuilder() {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="min-h-screen flex w-full studio-canvas">
         <AppSidebar />
-        <main className="flex-1 overflow-auto">
-          <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6">
+        <main className="min-w-0 flex-1 overflow-auto">
+          <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-8 animate-fade-in">
             {/* Header */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 border-b border-border/60 pb-6">
               <SidebarTrigger />
-              <Zap className="h-6 w-6 text-orange-500" />
-              <h1 className="text-2xl font-bold">Smart Treino Builder</h1>
+              <Zap className="h-6 w-6 text-primary" />
+              <h1 className="text-2xl font-display font-bold tracking-tight">Smart Treino Builder</h1>
               <Badge variant="secondary">v2.0 Premium</Badge>
             </div>
 
             {/* Athlete selector */}
             <div className="flex items-center gap-4">
               <Select value={selectedAlunoId} onValueChange={v => { setSelectedAlunoId(v); setStep(0); }}>
-                <SelectTrigger className="w-[280px]">
+                <SelectTrigger className="w-full sm:w-[280px]">
                   <SelectValue placeholder="Selecionar atleta..." />
                 </SelectTrigger>
                 <SelectContent>

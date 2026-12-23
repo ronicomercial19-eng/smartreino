@@ -28,19 +28,19 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <Card className={cn('text-center', className)}>
-      <CardContent className="flex flex-col items-center justify-center p-8 space-y-4">
+      <CardContent className="flex flex-col items-center justify-center px-6 py-12 space-y-5">
         {Icon && (
-          <div className="w-16 h-16 mx-auto bg-muted rounded-full flex items-center justify-center">
-            <Icon className="w-8 h-8 text-muted-foreground" />
+          <div className="w-14 h-14 mx-auto border border-border/70 bg-surface-inset rounded-2xl flex items-center justify-center">
+            <Icon className="w-6 h-6 text-muted-foreground" />
           </div>
         )}
         
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-foreground">
+          <h3 className="text-lg font-display font-semibold text-foreground">
             {title}
           </h3>
           {description && (
-            <p className="text-muted-foreground max-w-md">
+            <p className="text-sm leading-relaxed text-muted-foreground max-w-md">
               {description}
             </p>
           )}

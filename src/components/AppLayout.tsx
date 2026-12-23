@@ -18,10 +18,10 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <SidebarProvider defaultOpen={true}>
-      <div className="flex min-h-screen w-full bg-background">
+      <div className="flex min-h-screen w-full studio-canvas">
         <AppSidebar />
-        <SidebarInset className="flex-1">
-          <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-background/95 backdrop-blur px-4">
+        <SidebarInset className="min-w-0 flex-1 bg-transparent">
+          <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-border/60 bg-background/85 px-4 backdrop-blur-xl md:px-8">
             <SidebarTrigger className="h-8 w-8" />
             {showBackButton && (
               <Button 
@@ -34,15 +34,15 @@ export function AppLayout({ children }: AppLayoutProps) {
                 Voltar
               </Button>
             )}
-            <div className="flex items-center gap-2 font-heading">
-              <h1 className="text-lg font-semibold text-foreground">9FIT</h1>
-              <div className="h-4 w-px bg-border" />
-              <span className="text-sm text-muted-foreground">Sistema de Gestão de Treinos</span>
+            <div className="flex min-w-0 items-center gap-3 font-display">
+              <h1 className="text-lg font-extrabold tracking-tight text-foreground">9FIT</h1>
+              <div className="hidden h-4 w-px bg-border sm:block" />
+              <span className="hidden text-xs font-sans text-muted-foreground sm:block">Sistema de Gestão de Treinos</span>
             </div>
           </header>
           
-          <main className="flex-1 overflow-auto">
-            <div className="container mx-auto px-4 py-6">
+          <main className="min-w-0 flex-1 overflow-auto">
+            <div className="container mx-auto px-4 py-6 md:px-8 md:py-8">
               {children}
             </div>
           </main>

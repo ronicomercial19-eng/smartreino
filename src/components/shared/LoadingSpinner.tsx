@@ -23,10 +23,10 @@ export function LoadingSpinner({
   };
 
   return (
-    <div className={cn('flex flex-col items-center justify-center space-y-2', className)}>
+    <div className={cn('flex flex-col items-center justify-center space-y-3', className)}>
       <div 
         className={cn(
-          'animate-spin rounded-full border-4 border-primary border-t-transparent',
+          'animate-spin rounded-full border-2 border-primary/20 border-t-primary',
           sizes[size]
         )}
       />

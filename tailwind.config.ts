@@ -27,9 +27,15 @@ export default {
       },
       colors: {
         brand: {
-          DEFAULT: '#E8571A',
-          orange: '#E8571A',
+          DEFAULT: "hsl(var(--primary))",
+          orange: "hsl(var(--primary))",
         },
+        "surface-raised": "hsl(var(--surface-raised))",
+        "surface-inset": "hsl(var(--surface-inset))",
+        overlay: "hsl(var(--overlay))",
+        neural: "hsl(var(--neural))",
+        integration: "hsl(var(--integration))",
+        reset: "hsl(var(--reset))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

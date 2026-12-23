@@ -162,24 +162,24 @@ export function AppSidebar() {
 
   const getNavClassName = (isActiveLink: boolean) => 
     isActiveLink 
-      ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium" 
-      : "hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground";
+      ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-[inset_2px_0_0_hsl(var(--primary))]" 
+      : "text-sidebar-foreground hover:bg-muted/60 hover:text-foreground";
 
   return (
     <Sidebar collapsible="icon" className={isCollapsed ? "w-14" : "w-64"}>
-      <SidebarContent>
+      <SidebarContent className="gap-3">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-sidebar-primary font-heading font-bold text-base py-4">
+          <SidebarGroupLabel className="mb-5 h-16 text-foreground font-display font-bold text-base group-data-[collapsible=icon]:mb-3">
             {!isCollapsed ? (
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white text-lg font-bold">9</span>
+              <div className="flex items-center gap-3">
+                <div className="brand-mark w-9 h-9">
+                  <span className="text-primary-foreground text-lg font-bold">9</span>
                 </div>
-                <span className="gradient-text text-xl">9FIT</span>
+                <div><span className="text-xl tracking-tight text-foreground">9FIT</span><p className="studio-eyebrow mt-0.5 text-[8px]">Smart training</p></div>
               </div>
             ) : (
-              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center mx-auto">
-                <span className="text-white text-lg font-bold">9</span>
+              <div className="brand-mark w-9 h-9 mx-auto">
+                <span className="text-primary-foreground text-lg font-bold">9</span>
               </div>
             )}
           </SidebarGroupLabel>
@@ -244,7 +244,7 @@ export function AppSidebar() {
         </SidebarGroup>
 
         {/* Logout button */}
-        <SidebarGroup className="mt-auto">
+        <SidebarGroup className="mt-auto border-t border-sidebar-border/60 pt-3">
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
